@@ -1,19 +1,18 @@
 # TrainConsistmentManagementApp
-## UC2 – Add Passenger Bogies to Train (ArrayList Operations)
+## UC3 – Track Unique Bogie IDs (HashSet)
 
 ### Objective
 
-Allow dynamic insertion, deletion, and verification of passenger bogies using ArrayList operations to simulate real-world train consist management.
+Ensure duplicate bogie IDs are not added to the train consist by using the HashSet collection.
 
 ---
 
 ### Features
 
-- Adds passenger bogies dynamically
-- Removes selected bogies
-- Checks bogie availability
-- Displays final passenger consist
-- Demonstrates CRUD operations using ArrayList
+- Stores bogie IDs dynamically
+- Prevents duplicate entries automatically
+- Displays unique bogie identifiers
+- Demonstrates Set-based validation logic
 
 ---
 
@@ -21,55 +20,40 @@ Allow dynamic insertion, deletion, and verification of passenger bogies using Ar
 
 | Concept | Purpose |
 |--------|---------|
-| ArrayList | Dynamic collection storage |
-| add() | Insert bogies |
-| remove() | Delete bogies |
-| contains() | Check existence |
-| List Interface | Collection abstraction |
-| CRUD Operations | Manage consist data dynamically |
+| Set Interface | Stores unique values only |
+| HashSet | Fast uniqueness enforcement |
+| add() | Insert bogie IDs |
+| Automatic Deduplication | Removes duplicates internally |
+| Unordered Storage | No index-based ordering |
 
 ---
 
-### Operations Demonstrated
+### Example Operation
 
-**CREATE**
-
-```
-Sleeper
-AC Chair
-First Class
-```
-
-**DELETE**
+Inserted IDs:
 
 ```
-Removed AC Chair
+BG101
+BG102
+BG103
+BG104
+BG101 (duplicate)
+BG102 (duplicate)
 ```
 
-**READ**
+Output:
 
 ```
-Contains Sleeper? true
+[BG104, BG103, BG102, BG101]
 ```
 
----
-
-### Sample Output
-
-```
-Passenger Bogies : [Sleeper, AC Chair, First Class]
-
-After Removing 'AC Chair':
-Passenger Bogies : [Sleeper, First Class]
-
-Contains Sleeper? : true
-```
+Duplicates removed automatically.
 
 ---
 
 ### Benefits
 
-- Demonstrates real-world list manipulation
-- Introduces dynamic collections
-- Shows insertion-order preservation
-- Simulates attaching/detaching bogies
+- Prevents duplicate bogie registration
+- Enforces real railway safety constraints
+- Demonstrates correct usage of Set vs List
+- Introduces hashing-based collections
