@@ -1,19 +1,19 @@
 # TrainConsistmentManagementApp
-## UC1 – Initialize Train and Display Consist Summary
+## UC2 – Add Passenger Bogies to Train (ArrayList Operations)
 
 ### Objective
 
-Initialize the Train Consist Management Application and display the initial empty state of the train consist.
+Allow dynamic insertion, deletion, and verification of passenger bogies using ArrayList operations to simulate real-world train consist management.
 
 ---
 
 ### Features
 
-- Displays application welcome banner
-- Initializes empty train consist using ArrayList
-- Displays initial bogie count
-- Displays current train consist state
-- Confirms system readiness
+- Adds passenger bogies dynamically
+- Removes selected bogies
+- Checks bogie availability
+- Displays final passenger consist
+- Demonstrates CRUD operations using ArrayList
 
 ---
 
@@ -21,33 +21,55 @@ Initialize the Train Consist Management Application and display the initial empt
 
 | Concept | Purpose |
 |--------|---------|
-| Class | Defines application structure |
-| main() Method | Entry point of execution |
-| static keyword | Allows JVM to call main() |
-| List Interface | Provides abstraction for collections |
-| ArrayList | Dynamic storage for bogies |
-| size() | Returns bogie count |
-| System.out.println() | Console output display |
+| ArrayList | Dynamic collection storage |
+| add() | Insert bogies |
+| remove() | Delete bogies |
+| contains() | Check existence |
+| List Interface | Collection abstraction |
+| CRUD Operations | Manage consist data dynamically |
+
+---
+
+### Operations Demonstrated
+
+**CREATE**
+
+```
+Sleeper
+AC Chair
+First Class
+```
+
+**DELETE**
+
+```
+Removed AC Chair
+```
+
+**READ**
+
+```
+Contains Sleeper? true
+```
 
 ---
 
 ### Sample Output
 
 ```
-=== Train Consist Management App ===
+Passenger Bogies : [Sleeper, AC Chair, First Class]
 
-Train initialized successfully...
+After Removing 'AC Chair':
+Passenger Bogies : [Sleeper, First Class]
 
-Initial Bogie Count : 0
-Current Train Consist : []
-
-System ready for operations...
+Contains Sleeper? : true
 ```
 
 ---
 
 ### Benefits
 
-- Demonstrates application startup flow
-- Introduces Java collections framework
-- Establishes foundation for future bogie operations
+- Demonstrates real-world list manipulation
+- Introduces dynamic collections
+- Shows insertion-order preservation
+- Simulates attaching/detaching bogies
