@@ -3,47 +3,66 @@ import java.util.List;
 
 /**
  * ============================================================
- * MAIN CLASS – TrainConsistApp
+ * MAIN CLASS – UseCase2TrainConsistMgmt
  * ============================================================
  *
- * Use Case 1: Initialize Train and Display Consist Summary
+ * Use Case 2: Add Passenger Bogies to Train
  *
  * Description:
- * Entry point of the Train Consist Management Application.
- * Initializes an empty train consist using ArrayList and
- * displays initial system state.
+ * Demonstrates how passenger bogies can be dynamically
+ * managed using ArrayList operations such as add(),
+ * remove(), and contains().
+ *
+ * This maps CRUD operations using ArrayList.
  *
  * @author Developer
- * @version 1.0
+ * @version 2.0
  */
 
 public class TrainConsistmentManagementApp {
 
     public static void main(String[] args) {
 
-        // Display welcome banner
-        System.out.println("==================================");
-        System.out.println("=== Train Consist Management App ===");
-        System.out.println("==================================\n");
+        System.out.println("=================================");
+        System.out.println(" UC2 - Add Passenger Bogies to Train ");
+        System.out.println("=================================\n");
 
 
-        // Create dynamic list to store bogies
-        List<String> trainConsist = new ArrayList<>();
+        // Create an ArrayList to hold passenger bogies
+        List<String> passengerBogies = new ArrayList<>();
 
 
-        // Display initialization confirmation
-        System.out.println("Train initialized successfully...\n");
+        // ---- CREATE (Add bogies) ----
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
 
 
-        // Display initial consist information
-        System.out.println("Initial Bogie Count : "
-                + trainConsist.size());
-
-        System.out.println("Current Train Consist : "
-                + trainConsist);
+        System.out.println("After Adding Bogies:");
+        System.out.println("Passenger Bogies : " + passengerBogies);
 
 
-        // System ready message
-        System.out.println("\nSystem ready for operations...");
+        // ---- DELETE (Remove bogie) ----
+        passengerBogies.remove("AC Chair");
+
+
+        System.out.println("\nAfter Removing 'AC Chair':");
+        System.out.println("Passenger Bogies : " + passengerBogies);
+
+
+        // ---- READ (Check existence) ----
+        boolean exists = passengerBogies.contains("Sleeper");
+
+
+        System.out.println("\nChecking if 'Sleeper' exists:");
+        System.out.println("Contains Sleeper? : " + exists);
+
+
+        // ---- Final Consist Display ----
+        System.out.println("\nFinal Train Passenger Consist:");
+        System.out.println(passengerBogies);
+
+
+        System.out.println("\nUC2 operations completed successfully...");
     }
 }
