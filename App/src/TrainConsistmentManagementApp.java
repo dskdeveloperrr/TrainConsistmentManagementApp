@@ -1,49 +1,66 @@
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 /**
  * ============================================================
- * MAIN CLASS – TrainConsistApp
+ * MAIN CLASS – UseCase4TrainConsistMgmt
  * ============================================================
  *
- * Use Case 1: Initialize Train and Display Consist Summary
+ * Use Case 4: Maintain Ordered Bogie Consist
  *
  * Description:
- * Entry point of the Train Consist Management Application.
- * Initializes an empty train consist using ArrayList and
- * displays initial system state.
+ * Models the physical chaining of train bogies using LinkedList
+ * for ordered positional operations.
+ *
+ * Demonstrates insertion at positions and removal from
+ * front and rear of the consist.
  *
  * @author Developer
- * @version 1.0
+ * @version 4.0
  */
 
 public class TrainConsistmentManagementApp {
 
     public static void main(String[] args) {
 
-        // Display welcome banner
-        System.out.println("==================================");
-        System.out.println("=== Train Consist Management App ===");
-        System.out.println("==================================\n");
+        System.out.println("=================================");
+        System.out.println(" UC4 - Maintain Ordered Bogie Consist ");
+        System.out.println("=================================\n");
 
 
-        // Create dynamic list to store bogies
-        List<String> trainConsist = new ArrayList<>();
+        // Create LinkedList to maintain ordered consist
+        List<String> trainConsist = new LinkedList<>();
 
 
-        // Display initialization confirmation
-        System.out.println("Train initialized successfully...\n");
+        // ---- Add bogies in sequence ----
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
 
-        // Display initial consist information
-        System.out.println("Initial Bogie Count : "
-                + trainConsist.size());
-
-        System.out.println("Current Train Consist : "
-                + trainConsist);
+        System.out.println("Initial Train Consist:");
+        System.out.println(trainConsist);
 
 
-        // System ready message
-        System.out.println("\nSystem ready for operations...");
+        // ---- Insert Pantry Car at position 2 ----
+        trainConsist.add(2, "Pantry Car");
+
+
+        System.out.println("\nAfter Inserting 'Pantry Car' at position 2:");
+        System.out.println(trainConsist);
+
+
+        // ---- Remove first and last bogie ----
+        ((LinkedList<String>) trainConsist).removeFirst();
+        ((LinkedList<String>) trainConsist).removeLast();
+
+
+        System.out.println("\nAfter Removing First and Last Bogie:");
+        System.out.println(trainConsist);
+
+
+        System.out.println("\nUC4 ordered consist operations completed...");
     }
 }

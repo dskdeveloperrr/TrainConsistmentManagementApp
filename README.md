@@ -1,19 +1,19 @@
 # TrainConsistmentManagementApp
-## UC1 – Initialize Train and Display Consist Summary
+## UC4 – Maintain Ordered Bogie Consist (LinkedList Operations)
 
 ### Objective
 
-Initialize the Train Consist Management Application and display the initial empty state of the train consist.
+Maintain the physical sequence of train bogies using LinkedList to support positional insertion and efficient removal from both ends of the consist.
 
 ---
 
 ### Features
 
-- Displays application welcome banner
-- Initializes empty train consist using ArrayList
-- Displays initial bogie count
-- Displays current train consist state
-- Confirms system readiness
+- Creates ordered train consist
+- Inserts bogies at specific positions
+- Removes first and last bogies
+- Preserves train formation order
+- Demonstrates node-based collection behavior
 
 ---
 
@@ -21,33 +21,40 @@ Initialize the Train Consist Management Application and display the initial empt
 
 | Concept | Purpose |
 |--------|---------|
-| Class | Defines application structure |
-| main() Method | Entry point of execution |
-| static keyword | Allows JVM to call main() |
-| List Interface | Provides abstraction for collections |
-| ArrayList | Dynamic storage for bogies |
-| size() | Returns bogie count |
-| System.out.println() | Console output display |
+| LinkedList | Maintains ordered train structure |
+| add() | Adds bogies sequentially |
+| add(index, element) | Inserts bogie at position |
+| removeFirst() | Removes head bogie |
+| removeLast() | Removes tail bogie |
+| Node-based storage | Enables efficient insertion/removal |
 
 ---
 
-### Sample Output
+### Example Operations
+
+Initial consist:
 
 ```
-=== Train Consist Management App ===
+[Engine, Sleeper, AC, Cargo, Guard]
+```
 
-Train initialized successfully...
+Insert Pantry Car:
 
-Initial Bogie Count : 0
-Current Train Consist : []
+```
+[Engine, Sleeper, Pantry Car, AC, Cargo, Guard]
+```
 
-System ready for operations...
+Remove first & last bogie:
+
+```
+[Sleeper, Pantry Car, AC, Cargo]
 ```
 
 ---
 
 ### Benefits
 
-- Demonstrates application startup flow
-- Introduces Java collections framework
-- Establishes foundation for future bogie operations
+- Models real-world train chaining behavior
+- Demonstrates positional insertion efficiency
+- Shows advantage of LinkedList over ArrayList
+- Introduces node-based data structures
